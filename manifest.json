@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "UI Inspector Tool",
+  "version": "1.0",
+  "description": "Detect broken UI elements",
+  "permissions": [
+  "activeTab",
+  "scripting",
+  "tabs",
+  "downloads"
+],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["libs/xlsx.full.min.js", "content.js"],
+    //  "js": ["content.js"],
+      "css": ["style.css"]
+    }
+  ]
+}
